@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin Produk — Warehouse Permata</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄</text></svg>">
+<link rel="stylesheet" href="style.css">
+<style>
+.adm{padding:7rem 1.2rem 3rem;max-width:1100px;margin:0 auto;min-height:100vh}
+.adm-bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:1rem;padding:1rem 1.4rem;background:rgba(11,14,20,.85);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.adm-bar .sp{flex:1}
+.adm h1{font-size:1.6rem;margin-bottom:.6rem}
+.adm-login{max-width:440px;margin:6vh auto;background:var(--card,#141821);border:1px solid var(--line);border-radius:20px;padding:2rem}
+.adm-login p{color:var(--muted);font-size:.88rem;margin-bottom:1.2rem;line-height:1.6}
+.adm-login input{width:100%;margin-bottom:1rem}
+.adm-err{color:#ff6b6b;font-size:.85rem;margin-top:.8rem}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.4rem}
+.adm-list{display:grid;gap:.7rem}
+.adm-row{display:grid;grid-template-columns:56px 1fr auto;gap:1rem;align-items:center;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:.7rem}
+.adm-row img{width:56px;height:56px;object-fit:cover;border-radius:10px;background:#fff}
+.adm-row h3{font-size:.95rem;margin-bottom:.2rem}
+.adm-row .meta{font-size:.78rem;color:var(--muted)}
+.adm-row .acts{display:flex;gap:.4rem}
+.adm-row .acts button{font-size:.78rem;padding:.45rem .8rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.adm-row .acts button.danger{color:#ff6b6b;border-color:rgba(255,107,107,.4)}
+dialog{border:none;border-radius:20px;padding:0;background:var(--card,#141821);color:var(--ink);width:min(560px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(6px)}
+.adm-form{padding:1.6rem;display:grid;gap:.85rem}
+.adm-form h2{font-size:1.15rem}
+.adm-form label{display:grid;gap:.35rem;font-size:.82rem;color:var(--muted)}
+.adm-form .two{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.adm-form .foot{display:flex;gap:.6rem;justify-content:flex-end;margin-top:.6rem}
+.adm-form .foot button{padding:.7rem 1.3rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-weight:600}
+.adm-form .foot button.go{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#170806}
+.adm-hint{font-size:.78rem;color:var(--muted)}
+.adm-status{position:fixed;left:50%;bottom:1.4rem;transform:translateX(-50%);background:#141821;border:1px solid var(--line);border-radius:999px;padding:.7rem 1.3rem;font-size:.85rem;z-index:80;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+@media(max-width:640px){
+  .adm-row{grid-template-columns:44px 1fr;gap:.7rem}
+  .adm-row .acts{grid-column:1/-1;justify-content:flex-end}
+  .adm-form .two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="adm-bar">
+  <a class="brand" href="index.html"><span class="brand-mark">WP</span><span class="brand-text">Warehouse <b>Permata</b></span></a>
+  <span class="sp"></span>
+  <span id="admWho" class="adm-hint"></span>
+  <button class="btn btn-ghost" id="admOut" hidden style="padding:.5rem 1rem;font-size:.82rem">Keluar</button>
+</header>
+
+<main class="adm">
+  <section id="login" class="adm-login">
+    <h1>Admin Produk</h1>
+    <p>Masuk dengan GitHub Personal Access Token untuk repo <b>warehouse-permata</b> (fine-grained token, izin <b>Contents: Read and write</b>). Perubahan langsung di-commit ke GitHub dan di-deploy otomatis oleh Cloudflare Pages.</p>
+    <form id="loginForm">
+      <input type="password" id="token" placeholder="github_pat_... / ghp_..." required autocomplete="off">
+      <button class="btn btn-primary" type="submit" style="width:100%">Masuk</button>
+    </form>
+    <p class="adm-err" id="loginErr" hidden></p>
+    <p class="adm-hint" style="margin-top:1rem">Token disimpan di sessionStorage browser ini saja dan hilang saat tab ditutup.</p>
+  </section>
+
+  <section id="panel" hidden>
+    <div class="adm-head">
+      <h1>Daftar Produk</h1>
+      <button class="btn btn-primary" id="addBtn">+ Tambah Produk</button>
+    </div>
+    <div class="adm-list" id="admList"></div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <form class="adm-form" id="prodForm" method="dialog">
+    <h2 id="dlgTitle">Produk</h2>
+    <label>Nama produk<input name="name" required></label>
+    <div class="two">
+      <label>Kategori<input name="cat" required list="catList"></label>
+      <label>Harga (Rp, kosongkan = hubungi kami)<input name="price" inputmode="numeric"></label>
+    </div>
+    <div class="two">
+      <label>Satuan<input name="unit" placeholder="/kg, /pack"></label>
+      <label>Link / ID video TikTok<input name="tt" placeholder="https://www.tiktok.com/@warehouse.permata/video/..."></label>
+    </div>
+    <label>Deskripsi<textarea name="desc" rows="3"></textarea></label>
+    <label>Foto produk (jpg/png, kosongkan bila tidak ganti)
+      <input type="file" name="img" accept="image/jpeg,image/png,image/webp">
+    </label>
+    <p class="adm-hint" id="imgHint"></p>
+    <div class="foot">
+      <button type="button" id="dlgCancel">Batal</button>
+      <button type="submit" class="go" id="dlgSave">Simpan</button>
+    </div>
+  </form>
+</dialog>
+<datalist id="catList"></datalist>
+
+<div class="adm-status" id="status" hidden></div>
+
+<script type="module" src="admin.js"></script>
+</body>
+</html>
