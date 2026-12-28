@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warehouse Permata — Cold Storage &amp; Distribusi Produk Beku</title>
+<meta name="description" content="PT. Permata Graha Utama — Warehouse Permata. Distribusi dan penyimpanan produk beku halal berkualitas: ayam, seafood, beef &amp; buffalo, frozen food, sayur.">
+<meta property="og:title" content="Warehouse Permata — Cold Storage & Distribusi Produk Beku">
+<meta property="og:description" content="Aneka Beef &amp; Buffalo Frozen, Frozen Food, Seafood, Ayam. Halal, berkualitas, terpercaya sejak 2021.">
+<meta property="og:image" content="img/hero-ayam.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a class="brand" href="#home" aria-label="Warehouse Permata">
+    <span class="brand-mark">WP</span>
+    <span class="brand-text">Warehouse <b>Permata</b></span>
+  </a>
+  <nav class="nav-links" aria-label="Menu utama">
+    <a href="#home" class="nav-link active">Home</a>
+    <a href="#produk" class="nav-link">Produk</a>
+    <a href="#kontak" class="nav-link">Kontak</a>
+  </nav>
+  <a class="nav-cta" href="https://wa.me/6281273532365" target="_blank" rel="noopener">Hubungi Kami</a>
+  <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<!-- HOME / HERO -->
+<section id="home" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow g1"></div>
+  <div class="hero-glow g2"></div>
+
+  <div class="hero-content">
+    <div class="hero-copy">
+      <p class="eyebrow">PT. Permata Graha Utama · Sejak 2021</p>
+      <h1>WareHouse&nbsp;Permata<span class="accent">.</span></h1>
+      <p class="lede">Distribusi &amp; penyimpanan produk beku halal berkualitas tinggi — Cold Storage &amp; Cool Room dengan standar SOP dan HSEM.</p>
+      <div class="hero-actions">
+        <a href="#produk" class="btn btn-primary">Lihat Produk</a>
+        <a href="#kontak" class="btn btn-ghost">Profil Perusahaan</a>
+      </div>
+      <div class="rating" aria-label="Rating 5 dari 5">
+        <span class="stars">★★★★★</span><span>5/5 · Kepercayaan Customer</span>
+      </div>
+    </div>
+
+    <div class="hero-stage" aria-hidden="true">
+      <div class="slide active" data-slide="0"><img src="img/hero-ayam.png" alt="Ayam frozen premium" fetchpriority="high"></div>
+      <div class="slide" data-slide="1"><img src="img/hero-buffalo.png" alt="Buffalo frozen premium" loading="lazy"></div>
+      <div class="slide" data-slide="2"><img src="img/hero-udang.png" alt="Udang kupas frozen" loading="lazy"></div>
+      <div class="stage-ring"></div>
+    </div>
+
+    <div class="hero-slider">
+      <span class="slide-name" id="slideName">Ayam Paha Fillet</span>
+      <span class="slide-count"><b id="slideCur">01</b><i></i><span>03</span></span>
+    </div>
+  </div>
+
+  <!-- bottom glass panel like reference -->
+  <div class="hero-panel">
+    <div class="panel-cell">
+      <span class="panel-label">Produk Unggulan</span>
+      <h3>Ayam &amp; Seafood Frozen</h3>
+      <p>Potongan premium, halal, rantai dingin terjaga.</p>
+      <span class="dots"><i class="on"></i><i></i><i></i></span>
+    </div>
+    <div class="panel-cell">
+      <span class="panel-label">Beef &amp; Buffalo</span>
+      <h3>Impor Pilihan</h3>
+      <p>Friboi, AMG, Kilcoy, Amroon, Allana.</p>
+    </div>
+    <a class="panel-video" href="#kontak" aria-label="Lihat proses produksi">
+      <video src="img/proses.mp4" poster="img/proses-poster.jpg" muted loop playsinline autoplay preload="metadata"></video>
+      <span class="play">▶</span>
+      <span class="vid-cap">Proses Produksi</span>
+    </a>
+  </div>
+</section>
+
+<!-- PRODUK -->
+<section id="produk" class="produk">
+  <div class="section-head">
+    <p class="eyebrow">Katalog</p>
+    <h2>Produk Kami</h2>
+    <p class="sub">Aneka frozen food halal berkualitas. Harga indikatif, dapat berubah sesuai pasar.</p>
+  </div>
+
+  <div class="filters" id="filters" role="tablist" aria-label="Kategori produk"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">* Harga indikatif per kg/pack. Hubungi kami untuk penawaran terbaru &amp; stok.</p>
+</section>
+
+<!-- TIKTOK -->
+<section id="tiktok" class="tiktok">
+  <div class="section-head">
+    <p class="eyebrow">Dari TikTok</p>
+    <h2>Sorotan Produk</h2>
+    <p class="sub">Video produk, stok, dan aktivitas gudang kami — langsung dari @warehouse.permata.</p>
+  </div>
+  <div class="tt-grid" id="ttGrid"></div>
+  <div class="tt-cta">
+    <a class="btn btn-primary" href="https://www.tiktok.com/@warehouse.permata" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+      Ikuti @warehouse.permata
+    </a>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak" class="kontak">
+  <div class="kontak-inner">
+    <div class="kontak-info">
+      <p class="eyebrow">Profil &amp; Kontak</p>
+      <h2>Mari Terhubung</h2>
+      <p>Warehouse Permata (PT. Permata Graha Utama) memberikan pelayanan dan penanganan terbaik dengan mengutamakan <b>Integritas, Komitmen, Kerja Team, Keseimbangan</b> dan <b>Disiplin</b> dalam menjalankan SOP.</p>
+
+      <div class="vm">
+        <div>
+          <h4>Visi</h4>
+          <p>Menjadi perusahaan nasional terbaik dalam bidang distribusi dan penyimpanan pada suhu ruangan pendingin (Cold Storage &amp; Cool Room).</p>
+        </div>
+        <div>
+          <h4>Misi</h4>
+          <p>Mengembangkan, menyediakan, dan mendistribusikan produk olahan makanan beku berkualitas tinggi, halal, dan inovatif.</p>
+        </div>
+      </div>
+
+      <ul class="contact-list">
+        <li><span>Alamat</span><p>Jl. Soekarno Hatta No. 09.A, Kel. Demang Lebar Daun, Kec. Ilir Barat I, Palembang 30138, Sumatera Selatan</p></li>
+        <li><span>Telepon / WA</span><p><a href="https://wa.me/6281273532365" target="_blank" rel="noopener">0812-7353-2365</a></p></li>
+        <li><span>Email</span><p><a href="mailto:warehousepermata@gmail.com">warehousepermata@gmail.com</a></p></li>
+        <li><span>Instagram</span><p><a href="https://instagram.com/warehousepermata" target="_blank" rel="noopener">@warehousepermata</a></p></li>
+        <li><span>TikTok</span><p><a href="https://www.tiktok.com/@warehouse.permata" target="_blank" rel="noopener">@warehouse.permata</a></p></li>
+      </ul>
+    </div>
+
+    <form class="contact-form" id="contactForm" novalidate>
+      <h3>Kirim Pesan</h3>
+      <label>Nama<input name="nama" required placeholder="Nama Anda"></label>
+      <label>No. WhatsApp<input name="wa" required inputmode="tel" placeholder="08xx"></label>
+      <label>Kebutuhan<textarea name="pesan" rows="4" required placeholder="Produk & jumlah yang dicari..."></textarea></label>
+      <button class="btn btn-primary" type="submit">Kirim via WhatsApp</button>
+      <p class="form-hint">Pesan akan terbuka di WhatsApp kami.</p>
+    </form>
+  </div>
+
+  <footer class="footer">
+    <span>© <span id="yr"></span> Warehouse Permata · PT. Permata Graha Utama</span>
+    <span>Palembang · Sumatera Selatan · <a href="https://www.tiktok.com/@warehouse.permata" target="_blank" rel="noopener">TikTok</a></span>
+  </footer>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Detail produk">
+  <button class="lb-close" id="lbClose" aria-label="Tutup">✕</button>
+  <div class="lb-body">
+    <img id="lbImg" src="" alt="">
+    <div class="lb-info">
+      <span class="lb-cat" id="lbCat"></span>
+      <h3 id="lbName"></h3>
+      <p class="lb-price" id="lbPrice"></p>
+      <p class="lb-desc" id="lbDesc"></p>
+      <div class="lb-actions">
+        <a class="btn btn-primary" id="lbWa" href="#" target="_blank" rel="noopener">Tanya via WhatsApp</a>
+        <a class="btn btn-ghost" id="lbTt" href="#" target="_blank" rel="noopener" hidden>▶ Lihat di TikTok</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TIKTOK MODAL -->
+<div class="tt-modal" id="ttModal" role="dialog" aria-modal="true" aria-label="Video TikTok">
+  <button class="lb-close" id="ttClose" aria-label="Tutup">✕</button>
+  <div class="tt-body">
+    <div class="tt-player" id="ttPlayer"></div>
+    <div class="tt-meta">
+      <span class="lb-cat">TikTok · @warehouse.permata</span>
+      <h3 id="ttTitle"></h3>
+      <p class="lb-desc" id="ttDesc"></p>
+      <a class="btn btn-ghost" id="ttOpen" href="#" target="_blank" rel="noopener">Buka di TikTok</a>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
