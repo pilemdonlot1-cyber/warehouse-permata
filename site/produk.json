@@ -206,5 +206,13 @@
     "price": 22000,
     "unit": "/kg",
     "desc": "Kentang potong crinkle beku, siap goreng."
+  },
+  {
+    "name": "Kurma Al Saad 10kg",
+    "cat": "Lainnya",
+    "img": "kurma-al-saad",
+    "price": 430000,
+    "unit": "/dus",
+    "desc": "Kurma Emirat Al Saad, kemasan dus 10 kg."
   }
 ]
