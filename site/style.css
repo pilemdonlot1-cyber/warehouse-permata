@@ -42,10 +42,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 }
 .brand{display:flex;align-items:center;gap:.65rem;font-weight:700;letter-spacing:.2px}
 .brand-mark{
-  width:38px;height:38px;display:grid;place-items:center;border-radius:11px;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));
-  color:#120706;font-weight:800;font-size:.85rem;letter-spacing:.5px;
-  box-shadow:0 6px 20px rgba(255,90,60,.36);
+  width:38px;height:38px;display:block;border-radius:11px;object-fit:contain;
+  background:#f2be2a;
+  box-shadow:0 6px 20px rgba(242,190,42,.3);
 }
 .brand-text{font-size:.95rem;color:var(--ink)}
 .brand-text b{font-weight:800}
@@ -74,6 +73,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .hero-bg{
   position:absolute;inset:0;
   background:
+    linear-gradient(180deg,rgba(9,12,18,.74) 0%,rgba(9,12,18,.58) 42%,var(--bg) 96%),
+    url(img/hero-gudang.png) center/cover no-repeat,
     radial-gradient(50% 60% at 78% 38%,rgba(255,90,60,.16),transparent 70%),
     radial-gradient(40% 50% at 15% 15%,rgba(70,110,220,.14),transparent 70%);
   pointer-events:none;
@@ -286,6 +287,15 @@ section{padding:clamp(4rem,8vw,7rem) clamp(1rem,4vw,3rem)}
 .vm>div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:1.2rem}
 .vm h4{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);margin-bottom:.5rem}
 .vm p{font-size:.86rem;color:var(--muted)}
+.profil{display:grid;gap:1rem;margin:0 0 2rem}
+.profil-block{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:1.2rem}
+.profil-block h4{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);margin-bottom:.6rem}
+.profil-block p,.profil-block li{font-size:.86rem;color:var(--muted);line-height:1.6}
+.profil-block p+p{margin-top:.6rem}
+.profil-block b{color:var(--ink);font-weight:600}
+.profil-block ul{list-style:none;display:grid;gap:.45rem;padding:0;margin:.6rem 0 0}
+.profil-block li{position:relative;padding-left:1rem}
+.profil-block li::before{content:'';position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
 .contact-list{list-style:none;display:grid;gap:1rem}
 .contact-list li{display:grid;grid-template-columns:120px 1fr;gap:1rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
 .contact-list span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:2px}
