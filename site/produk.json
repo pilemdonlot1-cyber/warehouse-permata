@@ -59,10 +59,10 @@
     "name": "Ikan Dori Fillet Grade B",
     "cat": "Seafood",
     "img": "ikan-dori-fillet",
-    "price": 32000,
+    "price": 32500,
     "unit": "/kg",
-    "tt": "7722776088643931399",
-    "desc": "Dori fillet grade B, beku, cocok untuk fish & chips."
+    "desc": "Dori fillet grade B, beku, cocok untuk fish & chips.",
+    "tt": "7722776088643931399"
   },
   {
     "name": "Udang Kupas",
