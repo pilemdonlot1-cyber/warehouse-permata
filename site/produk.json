@@ -214,5 +214,13 @@
     "price": 430000,
     "unit": "/dus",
     "desc": "Kurma Emirat Al Saad, kemasan dus 10 kg."
+  },
+  {
+    "name": "Ayam Paha Giling",
+    "cat": "Ayam",
+    "img": "ayam-paha-giling.jpg",
+    "price": null,
+    "unit": "/kg",
+    "desc": "Digiling dari 100% daging paha ayam halal tanpa campuran apapun disimpan dalam kondisi beku"
   }
 ]
